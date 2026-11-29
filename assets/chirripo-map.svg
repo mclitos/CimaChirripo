@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" role="img" aria-label="Mapa ilustrado: del campamento a la cima por la cresta o la pared" shape-rendering="crispEdges"><path fill="#e6f3ff" d="M0 0h600v370H0z"/><path fill="#ffd64a" d="M451 35h26v8h9v26h-9v9h-26v-9h-9V43h9z"/><path fill="#2676bd" d="M0 330h48v-28h48v-38h44v-47h51v-42h42v-43h31V99h24V68h41v30h28v40h34v31h33v44h53v34h43v39h44v31h36v53H0z"/><path fill="#15518b" d="M0 330h48v-28h48v-38h44v-47h51v-42h42v-43h31V99h24V68h20v62h-24v49h-39v53h-35v55h-50v46H84v37H0z"/><path fill="#fff" d="M288 68h41v30h28v40h-25v-17h-18v17h-34v-12h-16V99h24z"/><path fill="#102f51" d="M326 61h4v33h-4z"/><path fill="#ffd64a" d="M330 61h24v13h-24z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" role="img" aria-label="Mapa ilustrado del Chirripó al atardecer" shape-rendering="crispEdges">
+  <path fill="#756b99" d="M0 0h600v370H0z"/>
+  <path fill="#9d779f" d="M0 52h600v318H0z"/>
+  <path fill="#c583a0" d="M0 104h600v266H0z"/>
+  <path fill="#e49b9b" d="M0 156h600v214H0z"/>
+  <path fill="#f5b596" d="M0 208h600v162H0z"/>
+  <path fill="#ffce9e" d="M0 260h600v110H0z"/>
+  <path fill="#ffe0b4" d="M0 312h600v58H0z"/>
+  <path fill="#ffd64a" d="M451 35h26v8h9v26h-9v9h-26v-9h-9V43h9z"/>
+  <path fill="#ffed9b" d="M451 35h26v8h9v9h-44v-9h9z"/>
+  <path fill="#2676bd" d="M0 330h48v-28h48v-38h44v-47h51v-42h42v-43h31V99h24V68h41v30h28v40h34v31h33v44h53v34h43v39h44v31h36v53H0z"/>
+  <path fill="#15518b" d="M0 330h48v-28h48v-38h44v-47h51v-42h42v-43h31V99h24V68h20v62h-24v49h-39v53h-35v55h-50v46H84v37H0z"/>
+  <path fill="#fff" d="M288 68h41v30h28v40h-25v-17h-18v17h-34v-12h-16V99h24z"/>
+  <path fill="#102f51" d="M326 61h4v33h-4z"/>
+  <path fill="#ffd64a" d="M330 61h24v13h-24z"/>
+</svg>
