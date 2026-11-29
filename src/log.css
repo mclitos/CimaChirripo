@@ -27,7 +27,9 @@ h2 { font-size: 1.3rem; }
 .intro { grid-area: intro; }
 .trail-panel, .trail-map { background: var(--paper); border: 3px solid var(--ink); }
 .trail-panel { grid-area: moves; border-style: dashed; padding: 16px; display: grid; gap: 12px; }
-.meters { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 12px; border-bottom: 2px solid; }
+.meters { display: flex; flex-wrap: wrap; gap: 8px; }
+.meters > span { padding: 6px 10px; border: 2px solid var(--ink); background: var(--sky); }
+.meters > span + span { margin-inline-start: auto; text-align: right; }
 .trail-actions { display: grid; gap: 10px; }
 button {
   min-height: 46px; padding: 8px 12px; border: 2px solid var(--ink); cursor: pointer;
