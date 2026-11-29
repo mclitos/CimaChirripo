@@ -34,6 +34,25 @@ test('keeps the high markers on the mountain stepped outline', () => {
   }
 });
 
+test('separates the first Bosque and Pared segments below the ridge', () => {
+  const svg = fixture({ status: 'Active', position: 'base' });
+  const firstSegment = route => svg.querySelectorAll('g')
+    .find(group => group.attributes.class === `map-route route-${route}`).querySelectorAll('line')[0].attributes;
+  const [forest, wall, ridge] = ['forest', 'wall', 'ridge'].map(firstSegment);
+  assert.deepEqual([forest.y1, wall.y1, ridge.y1], ['350', '350', '350']);
+  assert.ok(Number(forest.y2) > Number(wall.y2));
+  assert.ok(Number(wall.y2) > Number(ridge.y2));
+});
+
+test('places only the Base label to the left of its marker', () => {
+  const labels = Object.fromEntries(fixture({ status: 'Active', position: 'base' }).querySelectorAll('g')
+    .filter(g => g.querySelectorAll('text').length)
+    .map(g => [g.attributes['data-point'], g.querySelectorAll('text')[0].attributes]));
+  assert.equal(labels.base['text-anchor'], 'end');
+  assert.ok(Number(labels.base.x) < 79);
+  for (const id of ['wall-foot', 'forest-entry', 'ridge-entry']) assert.equal(labels[id]['text-anchor'], undefined);
+});
+
 test('labels the start Base even when no run is loaded', () => {
   const base = fixture(null).querySelectorAll('g').find(g => g.attributes['data-point'] === 'base');
   assert.equal(base.querySelectorAll('text')[0].textContent, 'Base');

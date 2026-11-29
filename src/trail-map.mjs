@@ -2,9 +2,9 @@ import map from '../maps/route-01.json' with { type: 'json' };
 import { positionName } from './trails.mjs';
 
 const points = {
-  base: [86, 324], 'wall-foot': [178, 324], ledge: [178, 251], 'upper-wall': [267, 251],
+  base: [86, 350], 'wall-foot': [178, 324], ledge: [178, 251], 'upper-wall': [267, 251],
   'ridge-entry': [178, 286], saddle: [267, 183], 'rock-field': [354, 183], lookout: [354, 152],
-  'upper-ridge': [388, 173], 'forest-entry': [128, 324], creek: [267, 324], 'oak-grove': [354, 324],
+  'upper-ridge': [388, 173], 'forest-entry': [128, 350], creek: [267, 324], 'oak-grove': [354, 324],
   boardwalk: [430, 324], clearing: [476, 286], meadow: [520, 286], 'upper-forest': [474, 250], summit: [326, 102],
 };
 const create = (doc, name) => doc.createElementNS('http://www.w3.org/2000/svg', name);
@@ -34,7 +34,15 @@ export function renderTrailMap(container, run) {
     const title = create(doc, 'title'); title.textContent = `${positionName(id)}${id === active ? ' — Estás acá' : ''}${next.has(id) ? ' — próximo destino' : ''}`;
     const rect = create(doc, 'rect'); rect.setAttribute('x', x - 7); rect.setAttribute('y', y - 7); rect.setAttribute('width', 14); rect.setAttribute('height', 14);
     group.append(title, rect);
-    if (visibleLabels.has(id)) { const label = create(doc, 'text'); label.setAttribute('x', x + 11); label.setAttribute('y', y - 10); label.textContent = positionName(id); group.append(label); }
+    if (visibleLabels.has(id)) {
+      const label = create(doc, 'text');
+      const isBase = id === map.start;
+      label.setAttribute('x', isBase ? x - 11 : x + 11);
+      label.setAttribute('y', isBase ? y + 4 : y - 10);
+      if (isBase) label.setAttribute('text-anchor', 'end');
+      label.textContent = positionName(id);
+      group.append(label);
+    }
     svg.append(group);
   }
   container.replaceChildren(svg);
