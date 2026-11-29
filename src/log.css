@@ -7,7 +7,12 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--sky); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+body {
+  --foothills-height: clamp(110px, 17vw, 235px);
+  position: relative; margin: 0; min-height: 100vh; contain: paint;
+  padding-bottom: var(--foothills-height);
+  background: var(--sky); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif;
+}
 h1, h2, p, figure { margin: 0; }
 .shell { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
 .masthead {
@@ -47,6 +52,59 @@ button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
 #feedback:empty { margin-top: -12px; }
 .trail-map { grid-area: map; box-shadow: 5px 5px var(--ink); }
 .map-canvas { position: relative; }
+/* Extend the map's art without changing the coordinate space of its markers. */
+.map-canvas::before, .map-canvas::after {
+  content: ""; position: absolute; inset-inline: -100vw; z-index: -1; pointer-events: none;
+}
+.map-canvas::before {
+  --sky-fade: 36px;
+  --ridge-offset: 148px;
+  inset-block: calc(-1 * var(--sky-fade)) -100vh;
+  background:
+    url('../assets/distant-ridge.svg') left top calc(100% - 100vh + var(--ridge-offset)) / auto 176px repeat-x,
+    linear-gradient(to bottom, var(--sky), #756b99) top / 100% var(--sky-fade) no-repeat,
+    linear-gradient(to bottom,
+      #756b99 0 14.054%, #9d779f 14.054% 28.108%, #c583a0 28.108% 42.162%,
+      #e49b9b 42.162% 56.216%, #f5b596 56.216% 70.27%, #ffce9e 70.27% 84.324%,
+      #ffe0b4 84.324%) left top var(--sky-fade) / 100% calc(100% - 100vh - var(--sky-fade)) no-repeat #ffe0b4;
+}
+.map-canvas::after {
+  inset-block: 0 -100vh;
+  /* Match the SVG's left (330), right (317), and shadow (84) cut edges. */
+  --map-height: calc(100% - 100vh);
+  --left-join: calc(var(--map-height) * 330 / 370);
+  --right-join: calc(var(--map-height) * 317 / 370);
+  --left-step: calc(var(--map-height) * 338 / 370);
+  --right-step: calc(var(--map-height) * 329 / 370);
+  --next-step: calc(var(--map-height) + 38px);
+  --lower-step: calc(var(--map-height) + 96px);
+  --west-terrace: calc(var(--map-height) + 119px);
+  --west-foothill: calc(var(--map-height) + 134px);
+  --west-base: calc(var(--map-height) + 148px);
+  background: #2676bd;
+  background-image: linear-gradient(to right, #15518b calc(100vw + (100% - 200vw) * .14), transparent 0);
+  clip-path: polygon(
+    100vw var(--left-join), calc(100% - 100vw) var(--right-join),
+    calc(100% - 100vw) var(--right-step), calc(100% - 94vw) var(--right-step),
+    calc(100% - 94vw) var(--next-step), calc(100% - 86vw) var(--next-step),
+    calc(100% - 86vw) var(--lower-step), 100% var(--lower-step),
+    100% 100%, 0 100%, 0 var(--west-base), 49vw var(--west-base),
+    49vw var(--west-foothill), 59vw var(--west-foothill),
+    59vw var(--west-terrace), 68vw var(--west-terrace),
+    68vw var(--lower-step), 77vw var(--lower-step),
+    77vw var(--next-step), 90vw var(--next-step), 90vw var(--left-step), 100vw var(--left-step)
+  );
+}
+body::after {
+  content: ""; position: absolute; inset: auto 0 0; z-index: -1;
+  height: var(--foothills-height); pointer-events: none;
+  background:
+    url('../assets/foothills.svg') bottom center / auto 86% repeat-x,
+    url('../assets/foothills.svg') bottom left / auto 100% repeat-x;
+}
+.intro, .page-footer {
+  background: var(--sky); box-shadow: 0 0 0 8px var(--sky);
+}
 .trail-map img { display: block; width: 100%; height: auto; }
 #map-points { position: absolute; inset: 0; }
 .map-points { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -63,6 +121,7 @@ button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
 
 @media (max-width: 700px) {
   .logbook { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'moves' 'map'; }
+  .map-canvas::before { --ridge-offset: 20px; }
 }
 
 .trail-actions:empty { display: none; }
