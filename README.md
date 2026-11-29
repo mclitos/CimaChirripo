@@ -1,5 +1,7 @@
 # CimaChirripo
 
+![Banner de CimaChirripo](./banner.png)
+
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
 > Estado: este README describe las reglas propuestas. El juego todavía no está implementado ni desplegado.
@@ -20,4 +22,6 @@ El mapa y los costos están a la vista: podés planear la subida antes de movert
 | Subir por la cresta | 6 | 8 | Llegás justo. |
 | Rodear por el bosque | 8 | 6 | No alcanzan los movimientos. |
 
-No elegís una ruta completa de la tabla: decidís tramo por tramo. El camino más corto no siempre es el mejor.
+No elegís una ruta completa de la tabla: avanzás tramo por tramo. También hay tramos llanos que no cuestan energía, pero sí consumen un movimiento.
+
+El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. Podés verificar los tres recorridos con `node --test`. La vista previa del navegador todavía muestra solo el primer movimiento de Bosque o Pared.

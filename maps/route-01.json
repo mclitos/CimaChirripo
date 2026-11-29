@@ -1,0 +1,31 @@
+{
+  "budget": { "moves": 7, "energy": 8 },
+  "start": "base",
+  "finish": "summit",
+  "trails": {
+    "wall": [
+      { "from": "base", "to": "wall-foot", "energy": 3 },
+      { "from": "wall-foot", "to": "ledge", "energy": 2 },
+      { "from": "ledge", "to": "upper-wall", "energy": 2 },
+      { "from": "upper-wall", "to": "summit", "energy": 2 }
+    ],
+    "ridge": [
+      { "from": "base", "to": "ridge-entry", "energy": 1 },
+      { "from": "ridge-entry", "to": "saddle", "energy": 2 },
+      { "from": "saddle", "to": "rock-field", "energy": 1 },
+      { "from": "rock-field", "to": "lookout", "energy": 1 },
+      { "from": "lookout", "to": "upper-ridge", "energy": 2 },
+      { "from": "upper-ridge", "to": "summit", "energy": 1 }
+    ],
+    "forest": [
+      { "from": "base", "to": "forest-entry", "energy": 1 },
+      { "from": "forest-entry", "to": "creek", "energy": 1 },
+      { "from": "creek", "to": "oak-grove", "energy": 1 },
+      { "from": "oak-grove", "to": "boardwalk", "energy": 0 },
+      { "from": "boardwalk", "to": "clearing", "energy": 1 },
+      { "from": "clearing", "to": "meadow", "energy": 0 },
+      { "from": "meadow", "to": "upper-forest", "energy": 1 },
+      { "from": "upper-forest", "to": "summit", "energy": 1 }
+    ]
+  }
+}
