@@ -13,8 +13,8 @@ Base: merged `main` at `f858501`; branch: `feat/delivery-verification`.
 
 - T1 S1: Pages deployment workflow; local checks passed and native review approved; independent execution unavailable due to linked dependencies, live deployment pending; commit `1c47a14`.
 - T2 S2: Project-path browser smoke test; local 404 negative control and mounted browser check passed; native review approved; commit `f8be947`.
-- T3 S3: Mock Varial game and reload regression; in progress; commit —.
-- T4 S4: Contract TTL regression coverage in one unit; pending; commit —.
+- T3 S3: Mock Varial game and reload regression; local browser simulation and 20 JS tests passed; native review approved; commit `66bd0d2`.
+- T4 S4: Contract TTL regression coverage in one unit; in progress; commit —.
 - T5 S5: Public URL and real-wallet verification documentation; pending public deployment and hands-on check; commit —.
 
 ## Log
