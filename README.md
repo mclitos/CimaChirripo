@@ -34,6 +34,8 @@ El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. El f
 
 `npm test` ejecuta las pruebas del mapa y de los adaptadores con dobles de prueba. `npm run build` genera el sitio estático en `dist/`. Para comprobar que carga bajo `/CimaChirripo/` (incluye un fallo esperado sin el montaje y luego verifica encabezado e imagen), ejecutá `python3 scripts/check-pages.py` después del build. Requiere opcionalmente Playwright para Python (`playwright.sync_api`) y Chrome en `/usr/bin/google-chrome`; podés indicar otro ejecutable con `--chrome`.
 
+Con Vite corriendo en local y Playwright para Python disponible, ejecutá `python3 scripts/check-varial.py` (o agregá `--port 4174` si Vite usa ese puerto). Esta prueba recorre la interfaz con una wallet y un juego simulados y comprueba el récord al recargar. No firma ni envía transacciones reales.
+
 ## Contrato Soroban
 
 - **Red:** Stellar Testnet (sin fondos reales).
