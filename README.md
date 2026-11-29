@@ -4,7 +4,7 @@
 
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
-> Estado: este README describe las reglas propuestas. El juego todavía no está implementado ni desplegado.
+> Estado: el contrato está desplegado en Stellar Testnet. La vista previa del navegador todavía no usa wallet ni se comunica con el contrato.
 
 ## Cómo se juega
 
@@ -25,3 +25,28 @@ El mapa y los costos están a la vista: podés planear la subida antes de movert
 No elegís una ruta completa de la tabla: avanzás tramo por tramo. También hay tramos llanos que no cuestan energía, pero sí consumen un movimiento.
 
 El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. Podés verificar los tres recorridos con `node --test`. La vista previa del navegador todavía muestra solo el primer movimiento de Bosque o Pared.
+
+## Contrato Soroban
+
+- **Red:** Stellar Testnet (sin fondos reales).
+- **Dirección:** [`CDCTG7OS3W7VVVFYW7QP6VFKEGEO7WN5UQPZL4D5TYUENFHKEPMDPUHM`](https://lab.stellar.org/r/testnet/contract/CDCTG7OS3W7VVVFYW7QP6VFKEGEO7WN5UQPZL4D5TYUENFHKEPMDPUHM).
+- **Despliegue:** [transacción en Testnet](https://stellar.expert/explorer/testnet/tx/16e7f1286daaf864c1def8aa01ae6739a12c628cf5b5a454ed45ddaebbf146c0). El contrato se compiló desde el commit `5632ce0`.
+
+### Funciones
+
+- `start(player)` inicia o reinicia el intento de esa dirección.
+- `advance(player, destination)` avanza un tramo. El contrato usa el mapa para calcular el costo, validar los límites y decidir si ganaste o perdiste. `destination` es el identificador del nodo con guiones bajos en vez de guiones (por ejemplo, `ridge_entry`).
+- `get_run(player)` consulta el intento actual sin modificarlo.
+
+- `get_record(player)` consulta la mejor victoria: primero cuenta la menor cantidad de movimientos y, en empate, la menor energía gastada.
+
+`start` y `advance` requieren autorización del jugador. El contrato calcula el récord a partir de una victoria; la página no puede enviar un puntaje.
+
+### Vencimiento y TTL
+
+- **Intento (`temporary`):** un intento activo vence al alcanzar su ledger límite de inactividad. Iniciar o avanzar válidamente en un intento que sigue activo fija un nuevo plazo de hasta 720 ledgers (aproximadamente una hora). Leer o intentar una jugada inválida no extiende el plazo. El TTL de almacenamiento apunta a 17 280 ledgers para conservar el estado más allá del plazo de juego y limpiar intentos abandonados; si alguien extiende ese TTL desde afuera, igual no puede reactivar el intento.
+- **Récord (`persistent`):** queda separado del intento y puede archivarse, no se borra por perder o abandonar una partida. Al iniciar o avanzar válidamente, el contrato renueva el TTL de un récord existente hacia 518 400 ledgers si queda menos de la mitad del objetivo. La consulta no renueva el TTL.
+
+Ambos TTL se limitan al máximo de la red y se miden en ledgers, no en minutos exactos.
+
+Para probar el contrato, ejecutá `cargo test --locked`. Para compilar el Wasm, instalá el destino `wasm32v1-none` de Rust y ejecutá `stellar contract build --locked` con Stellar CLI 25.2 o posterior.
