@@ -1,10 +1,12 @@
 # CimaChirripo
 
+**[🎮 Jugar CimaChirripo — Stellar Testnet](https://mclitos.github.io/CimaChirripo/)**
+
 ![Banner de CimaChirripo](./banner.png)
 
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
-> Estado: el contrato está desplegado en Stellar Testnet. La Bitácora se puede abrir en local; la firma con una extensión Varial real y la publicación web quedan pendientes.
+Para jugar, conectá **Varial en Stellar Testnet** con XLM de prueba. El juego está publicado en GitHub Pages y se probó manualmente desde la URL pública.
 
 ## Cómo se juega
 
