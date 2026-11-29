@@ -38,6 +38,12 @@ button {
 button + button { background: var(--paper); }
 button:hover { text-decoration: underline; }
 button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.victory-notice, .energy-loss-notice {
+  padding: 10px 12px; border: 2px solid var(--ink);
+  color: var(--ink); text-align: center; font-weight: 800;
+}
+.victory-notice { background: var(--sun); }
+.energy-loss-notice { background: #ffd8d2; border-color: #8b3328; }
 #feedback:empty { margin-top: -12px; }
 .trail-map { grid-area: map; box-shadow: 5px 5px var(--ink); }
 .map-canvas { position: relative; }

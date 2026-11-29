@@ -31,6 +31,8 @@ export function mountGame(wallet, game) {
     steps.textContent = `${run?.steps ?? '—'}/${budget.moves}`;
     position.textContent = positionName(run?.position ?? 'base');
     renderTrailMap(mapPoints, run);
+    hint.classList.toggle('victory-notice', run?.status === 'Won');
+    hint.classList.toggle('energy-loss-notice', run?.status === 'LostEnergy');
     hint.textContent = run
       ? statusText[run.status]
       : address ? loaded ? 'No hay un intento activo. Podés iniciar uno nuevo.' : 'Actualizá para consultar tu partida.' : 'Conectá Varial en Testnet para comenzar.';
