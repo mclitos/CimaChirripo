@@ -4,7 +4,7 @@
 
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
-> Estado: el contrato está desplegado en Stellar Testnet. La vista previa del navegador todavía no usa wallet ni se comunica con el contrato.
+> Estado: el contrato está desplegado en Stellar Testnet. La Bitácora se puede abrir en local; la firma con una extensión Varial real y la publicación web quedan pendientes.
 
 ## Cómo se juega
 
@@ -24,7 +24,15 @@ El mapa y los costos están a la vista: podés planear la subida antes de movert
 
 No elegís una ruta completa de la tabla: avanzás tramo por tramo. También hay tramos llanos que no cuestan energía, pero sí consumen un movimiento.
 
-El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. Podés verificar los tres recorridos con `node --test`. La vista previa del navegador todavía muestra solo el primer movimiento de Bosque o Pared.
+El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. El frontend muestra las opciones; el contrato valida cada movimiento y decide qué resultado queda en la red.
+
+## Abrir la Bitácora en local
+
+1. Con Node.js 22.12 o posterior, ejecutá `npm ci` y `npm run dev`.
+2. Abrí la dirección que muestra Vite. Si corre en un VPS, reenviá ese puerto por SSH en vez de exponer el servidor de desarrollo.
+3. Configurá Varial en **Stellar Testnet**, con XLM de prueba. Conectá la wallet, iniciá un intento y firmá cada movimiento en la extensión. Si el envío queda sin confirmar, seleccioná **Verificar transacción** en vez de repetir la jugada.
+
+`npm test` ejecuta las pruebas del mapa y de los adaptadores con dobles de prueba. `npm run build` genera el sitio estático en `dist/`.
 
 ## Contrato Soroban
 
