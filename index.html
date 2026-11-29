@@ -11,31 +11,34 @@
 <body>
   <header class="shell masthead">
     <strong>CIMACHIRRIPO</strong>
-    <span>Bitácora del ascenso · Prototipo</span>
+    <span>Bitácora del ascenso · Stellar Testnet</span>
   </header>
   <main class="shell logbook">
     <section class="intro" aria-labelledby="title">
       <p class="route">RUTA 01 · CERRO CHIRRIPÓ</p>
       <h1 id="title">La subida</h1>
-      <p>Llegá a la cima en 7 movimientos con 8 puntos de energía.</p>
+      <p>Tenés hasta 7 movimientos (un máximo, no la cantidad de puntos del mapa) y 8 puntos de energía. Cada sendero muestra su próximo destino.</p>
     </section>
     <section class="trail-panel" aria-labelledby="position">
       <div class="meters">
-        <span>Energía <b id="energy">8/8</b></span>
-        <span>Pasos <b id="steps">0/7</b></span>
+        <span>Energía <b id="energy">—/8</b></span>
+        <span>Pasos <b id="steps">—/7</b></span>
       </div>
-      <h2 id="position">Campamento base</h2>
-      <p>Probá tu primer paso por cualquiera de los senderos.</p>
+      <h2 id="position">Base</h2>
+      <p id="hint">Conectá Varial en Testnet para comenzar.</p>
       <div class="trail-actions">
-        <button type="button" data-trail="forest">Bosque · 1 energía</button>
-        <button type="button" data-trail="wall">Pared · 3 energía</button>
+        <button type="button" id="connect">Conectar Varial</button>
+        <button type="button" id="refresh" hidden>Actualizar partida</button>
+        <button type="button" id="start" hidden>Iniciar intento</button>
       </div>
+      <div class="trail-actions" id="trails"></div>
+      <p id="record">Mejor marca: —</p>
       <p id="feedback" role="status"></p>
-      <small>Vista previa local. No usa wallet ni Testnet.</small>
+      <small>Solo Testnet. Usá XLM de prueba, nunca fondos reales.</small>
     </section>
     <figure class="trail-map">
-      <img src="./assets/chirripo-map.svg" width="600" height="370" alt="Montaña pixelada con senderos desde el campamento hasta la cima">
-      <figcaption>■ Campamento base · ■ Cruces · ⚑ Cima, 3 821 m</figcaption>
+      <div class="map-canvas"><img src="./assets/chirripo-map.svg" width="600" height="370" alt="Montaña pixelada con senderos desde el campamento hasta la cima"><div id="map-points"></div></div>
+      <figcaption>Los nombres identifican cada punto. El recuadro azul indica tu ubicación; los destinos próximos están resaltados.</figcaption>
     </figure>
   </main>
   <footer class="shell page-footer">Pura Vida Arcade · Campamento 03</footer>

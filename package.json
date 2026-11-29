@@ -1,0 +1,8 @@
+{
+  "name": "cima-chirripo",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build --base=./", "test": "node --test" },
+  "dependencies": { "@stellar/stellar-sdk": "17.4.0", "@stellar/varial-sdk": "7.0.0" },
+  "devDependencies": { "vite": "8.4.0" }
+}

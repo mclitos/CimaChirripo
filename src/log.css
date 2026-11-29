@@ -27,7 +27,9 @@ h2 { font-size: 1.3rem; }
 .intro { grid-area: intro; }
 .trail-panel, .trail-map { background: var(--paper); border: 3px solid var(--ink); }
 .trail-panel { grid-area: moves; border-style: dashed; padding: 16px; display: grid; gap: 12px; }
-.meters { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 12px; border-bottom: 2px solid; }
+.meters { display: flex; flex-wrap: wrap; gap: 8px; }
+.meters > span { padding: 6px 10px; border: 2px solid var(--ink); background: var(--sky); }
+.meters > span + span { margin-inline-start: auto; text-align: right; }
 .trail-actions { display: grid; gap: 10px; }
 button {
   min-height: 46px; padding: 8px 12px; border: 2px solid var(--ink); cursor: pointer;
@@ -36,12 +38,33 @@ button {
 button + button { background: var(--paper); }
 button:hover { text-decoration: underline; }
 button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.victory-notice, .energy-loss-notice {
+  padding: 10px 12px; border: 2px solid var(--ink);
+  color: var(--ink); text-align: center; font-weight: 800;
+}
+.victory-notice { background: var(--sun); }
+.energy-loss-notice { background: #ffd8d2; border-color: #8b3328; }
 #feedback:empty { margin-top: -12px; }
 .trail-map { grid-area: map; box-shadow: 5px 5px var(--ink); }
+.map-canvas { position: relative; }
 .trail-map img { display: block; width: 100%; height: auto; }
+#map-points { position: absolute; inset: 0; }
+.map-points { display: block; width: 100%; height: 100%; overflow: visible; }
+.map-edge { stroke: #fff; stroke-width: 5; stroke-dasharray: 9 8; vector-effect: non-scaling-stroke; }
+.route-ridge .map-edge { stroke: #ffd64a; }
+.route-forest .map-edge { stroke: #8ee0a2; }
+.map-point rect { fill: var(--sun); stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.map-point text { fill: var(--ink); stroke: white; stroke-width: 3px; paint-order: stroke; font: 800 13px system-ui, sans-serif; }
+.map-point.is-current rect { fill: #1687e8; stroke: white; stroke-width: 4; }
+.map-point.is-current text, .map-point.is-next text { font-weight: 900; }
+.map-point.is-current title { color: #075ca8; }
 .trail-map figcaption { padding: 12px 16px; border-top: 3px solid; font-size: .9rem; }
 .page-footer { border-top: 2px solid; padding-block: 14px; font-size: .9rem; }
 
 @media (max-width: 700px) {
   .logbook { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'moves' 'map'; }
 }
+
+.trail-actions:empty { display: none; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+#feedback { overflow-wrap: anywhere; }
