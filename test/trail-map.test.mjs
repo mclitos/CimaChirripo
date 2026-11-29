@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { renderTrailMap } from '../src/trail-map.mjs';
+
+class Node {
+  constructor(name) { this.name = name; this.children = []; this.attributes = {}; this.classList = { add: value => this.classes.add(value) }; this.classes = new Set(); }
+  setAttribute(key, value) { this.attributes[key] = String(value); }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  get namespaceURI() { return 'http://www.w3.org/2000/svg'; }
+  querySelectorAll(name) { return this.children.flatMap(child => [child, ...child.querySelectorAll(name)]).filter(child => child.name === name); }
+}
+function fixture(run) {
+  const doc = { createElementNS: (_ns, name) => new Node(name) };
+  const container = new Node('container'); container.ownerDocument = doc;
+  renderTrailMap(container, run);
+  return container.children[0];
+}
+
+test('renders unique route nodes and actual grouped route edges', () => {
+  const svg = fixture(null);
+  assert.equal(svg.querySelectorAll('rect').length, 17);
+  assert.equal(svg.querySelectorAll('line').length, 18);
+  assert.deepEqual(svg.querySelectorAll('g').filter(g => g.attributes['data-point']).map(g => g.attributes['data-point']), [...new Set(svg.querySelectorAll('g').filter(g => g.attributes['data-point']).map(g => g.attributes['data-point']))]);
+  assert.equal(svg.querySelectorAll('title').find(t => t.textContent.includes('Collado')) !== undefined, true);
+  assert.equal(svg.querySelectorAll('title').find(t => t.textContent.includes('Pedregal')) !== undefined, true);
+});
+
+test('shows only current and next labels while active and marks confirmed location blue', () => {
+  const svg = fixture({ status: 'Active', position: 'ridge_entry' });
+  const groups = svg.querySelectorAll('g');
+  assert.equal(groups.find(g => g.attributes['data-point'] === 'ridge-entry').attributes.class.includes('is-current'), true);
+  assert.deepEqual(groups.filter(g => g.attributes['data-point'] && g.querySelectorAll('text').length).map(g => g.attributes['data-point']).sort(), ['ridge-entry', 'saddle']);
+  assert.equal(groups.find(g => g.attributes['data-point'] === 'ridge-entry').attributes.class.includes('is-current'), true);
+  assert.equal(groups.find(g => g.attributes['data-point'] === 'saddle').querySelectorAll('title')[0].textContent.includes('Collado'), true);
+});

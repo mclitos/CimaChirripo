@@ -1,5 +1,6 @@
 import { PendingMove } from './game.mjs';
 import { budget, positionName, trailChoices } from './trails.mjs';
+import { renderTrailMap } from './trail-map.mjs';
 
 const statusText = {
   Active: 'Elegí el próximo sendero. Varial te pedirá firmar la jugada.',
@@ -12,6 +13,7 @@ export function mountGame(wallet, game) {
   const get = id => document.getElementById(id);
   const [connect, refresh, start, choices] = ['connect', 'refresh', 'start', 'trails'].map(get);
   const [energy, steps, position, hint, recordText, feedback] = ['energy', 'steps', 'position', 'hint', 'record', 'feedback'].map(get);
+  const mapPoints = get('map-points');
   let address, run, record, pending;
   let busy = false;
   let loaded = false;
@@ -28,6 +30,7 @@ export function mountGame(wallet, game) {
     energy.textContent = `${run?.energy ?? '—'}/${budget.energy}`;
     steps.textContent = `${run?.steps ?? '—'}/${budget.moves}`;
     position.textContent = run ? positionName(run.position) : 'Campamento base';
+    renderTrailMap(mapPoints, run);
     hint.textContent = run
       ? statusText[run.status]
       : address ? loaded ? 'No hay un intento activo. Podés iniciar uno nuevo.' : 'Actualizá para consultar tu partida.' : 'Conectá Varial en Testnet para comenzar.';
