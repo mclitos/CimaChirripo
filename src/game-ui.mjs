@@ -29,7 +29,7 @@ export function mountGame(wallet, game) {
     start.textContent = run ? 'Reintentar' : 'Iniciar intento';
     energy.textContent = `${run?.energy ?? '—'}/${budget.energy}`;
     steps.textContent = `${run?.steps ?? '—'}/${budget.moves}`;
-    position.textContent = run ? positionName(run.position) : 'Campamento base';
+    position.textContent = positionName(run?.position ?? 'base');
     renderTrailMap(mapPoints, run);
     hint.textContent = run
       ? statusText[run.status]

@@ -1,7 +1,7 @@
 import map from '../maps/route-01.json' with { type: 'json' };
 
 const names = {
-  base: 'Campamento base', summit: 'Cima del Chirripó', 'wall-foot': 'Pared', ledge: 'Cornisa',
+  base: 'Base', summit: 'Cima del Chirripó', 'wall-foot': 'Pared', ledge: 'Cornisa',
   'upper-wall': 'Pared alta', 'ridge-entry': 'Cresta', saddle: 'Collado', 'rock-field': 'Pedregal',
   lookout: 'Mirador', 'upper-ridge': 'Cresta alta', 'forest-entry': 'Bosque', creek: 'Quebrada',
   'oak-grove': 'Robledal', boardwalk: 'Pasarela', clearing: 'Claro', meadow: 'Sabana',

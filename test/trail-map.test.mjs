@@ -26,6 +26,20 @@ test('renders unique route nodes and actual grouped route edges', () => {
   assert.equal(svg.querySelectorAll('title').find(t => t.textContent.includes('Pedregal')) !== undefined, true);
 });
 
+test('keeps the high markers on the mountain stepped outline', () => {
+  const groups = fixture(null).querySelectorAll('g');
+  for (const [id, x, y] of [['summit', 326, 102], ['upper-ridge', 388, 173], ['upper-forest', 474, 250]]) {
+    const marker = groups.find(g => g.attributes['data-point'] === id).querySelectorAll('rect')[0];
+    assert.deepEqual([Number(marker.attributes.x) + 7, Number(marker.attributes.y) + 7], [x, y], id);
+  }
+});
+
+test('labels the start Base even when no run is loaded', () => {
+  const base = fixture(null).querySelectorAll('g').find(g => g.attributes['data-point'] === 'base');
+  assert.equal(base.querySelectorAll('text')[0].textContent, 'Base');
+  assert.equal(base.querySelectorAll('title')[0].textContent, 'Base');
+});
+
 test('shows only current and next labels while active and marks confirmed location blue', () => {
   const svg = fixture({ status: 'Active', position: 'ridge_entry' });
   const groups = svg.querySelectorAll('g');

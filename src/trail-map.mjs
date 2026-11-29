@@ -4,8 +4,8 @@ import { positionName } from './trails.mjs';
 const points = {
   base: [86, 324], 'wall-foot': [178, 324], ledge: [178, 251], 'upper-wall': [267, 251],
   'ridge-entry': [178, 286], saddle: [267, 183], 'rock-field': [354, 183], lookout: [354, 152],
-  'upper-ridge': [430, 152], 'forest-entry': [128, 324], creek: [267, 324], 'oak-grove': [354, 324],
-  boardwalk: [430, 324], clearing: [476, 286], meadow: [520, 286], 'upper-forest': [520, 216], summit: [342, 93],
+  'upper-ridge': [388, 173], 'forest-entry': [128, 324], creek: [267, 324], 'oak-grove': [354, 324],
+  boardwalk: [430, 324], clearing: [476, 286], meadow: [520, 286], 'upper-forest': [474, 250], summit: [326, 102],
 };
 const create = (doc, name) => doc.createElementNS('http://www.w3.org/2000/svg', name);
 
