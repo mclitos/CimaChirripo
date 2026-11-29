@@ -4,7 +4,7 @@
 
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
-> Estado: el contrato base y la vista previa son locales. La página todavía no usa wallet ni Testnet.
+> Estado: el contrato está desplegado en Stellar Testnet. La vista previa del navegador todavía no usa wallet ni se comunica con el contrato.
 
 ## Cómo se juega
 
@@ -27,6 +27,12 @@ No elegís una ruta completa de la tabla: avanzás tramo por tramo. También hay
 El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. Podés verificar los tres recorridos con `node --test`. La vista previa del navegador todavía muestra solo el primer movimiento de Bosque o Pared.
 
 ## Contrato Soroban
+
+- **Red:** Stellar Testnet (sin fondos reales).
+- **Dirección:** [`CDCTG7OS3W7VVVFYW7QP6VFKEGEO7WN5UQPZL4D5TYUENFHKEPMDPUHM`](https://lab.stellar.org/r/testnet/contract/CDCTG7OS3W7VVVFYW7QP6VFKEGEO7WN5UQPZL4D5TYUENFHKEPMDPUHM).
+- **Despliegue:** [transacción en Testnet](https://stellar.expert/explorer/testnet/tx/16e7f1286daaf864c1def8aa01ae6739a12c628cf5b5a454ed45ddaebbf146c0). El contrato se compiló desde el commit `5632ce0`.
+
+### Funciones
 
 - `start(player)` inicia o reinicia el intento de esa dirección.
 - `advance(player, destination)` avanza un tramo. El contrato usa el mapa para calcular el costo, validar los límites y decidir si ganaste o perdiste. `destination` es el identificador del nodo con guiones bajos en vez de guiones (por ejemplo, `ridge_entry`).
