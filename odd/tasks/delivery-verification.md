@@ -11,8 +11,8 @@ Base: merged `main` at `f858501`; branch: `feat/delivery-verification`.
 
 ## Tasks
 
-- T1 S1: Pages deployment workflow; pending; commit —.
-- T2 S2: Project-path browser smoke test; pending; commit —.
+- T1 S1: Pages deployment workflow; local checks passed and native review approved; independent execution unavailable due to linked dependencies, live deployment pending; commit `1c47a14`.
+- T2 S2: Project-path browser smoke test; in progress; commit —.
 - T3 S3: Mock Varial game and reload regression; pending; commit —.
 - T4 S4: Contract TTL regression coverage in one unit; pending; commit —.
 - T5 S5: Public URL and real-wallet verification documentation; pending public deployment and hands-on check; commit —.
