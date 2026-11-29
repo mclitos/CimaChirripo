@@ -1,8 +1,10 @@
 # CimaChirripo
 
-**[🎮 Jugar CimaChirripo — Stellar Testnet](https://mclitos.github.io/CimaChirripo/)**
-
 ![Banner de CimaChirripo](./banner.png)
+
+<p align="center">
+  <strong><a href="https://mclitos.github.io/CimaChirripo/">🎮 Jugar CimaChirripo — Stellar Testnet</a></strong>
+</p>
 
 Llegá a la cima en **7 movimientos o menos** sin gastar más de **8 puntos de energía**. Es un puzzle de rutas para el campamento 3 del Pura Vida Bootcamp.
 
