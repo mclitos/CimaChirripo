@@ -32,6 +32,15 @@ El [mapa de la Ruta 01](maps/route-01.json) define los tramos y sus costos. Pod�
 - `advance(player, destination)` avanza un tramo. El contrato usa el mapa para calcular el costo, validar los límites y decidir si ganaste o perdiste. `destination` es el identificador del nodo con guiones bajos en vez de guiones (por ejemplo, `ridge_entry`).
 - `get_run(player)` consulta el intento actual sin modificarlo.
 
-`start` y `advance` requieren autorización del jugador. El intento usa almacenamiento temporal; el vencimiento por inactividad, la política explícita de TTL y el récord se incorporarán antes de desplegar.
+- `get_record(player)` consulta la mejor victoria: primero cuenta la menor cantidad de movimientos y, en empate, la menor energía gastada.
+
+`start` y `advance` requieren autorización del jugador. El contrato calcula el récord a partir de una victoria; la página no puede enviar un puntaje.
+
+### Vencimiento y TTL
+
+- **Intento (`temporary`):** un intento activo vence al alcanzar su ledger límite de inactividad. Iniciar o avanzar válidamente en un intento que sigue activo fija un nuevo plazo de hasta 720 ledgers (aproximadamente una hora). Leer o intentar una jugada inválida no extiende el plazo. El TTL de almacenamiento apunta a 17 280 ledgers para conservar el estado más allá del plazo de juego y limpiar intentos abandonados; si alguien extiende ese TTL desde afuera, igual no puede reactivar el intento.
+- **Récord (`persistent`):** queda separado del intento y puede archivarse, no se borra por perder o abandonar una partida. Al iniciar o avanzar válidamente, el contrato renueva el TTL de un récord existente hacia 518 400 ledgers si queda menos de la mitad del objetivo. La consulta no renueva el TTL.
+
+Ambos TTL se limitan al máximo de la red y se miden en ledgers, no en minutos exactos.
 
 Para probar el contrato, ejecutá `cargo test --locked`. Para compilar el Wasm, instalá el destino `wasm32v1-none` de Rust y ejecutá `stellar contract build --locked` con Stellar CLI 25.2 o posterior.
